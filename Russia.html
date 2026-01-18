@@ -1,0 +1,1690 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>俄罗斯AI政策观察 - 中美俄AI法规观察</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.font.im/css2?family=Kirang+Haerang&family=PT+Sans&family=Roboto&family=Source+Han+Serif:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <style>
+        /* ===================== 全局样式重置 ===================== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Microsoft YaHei", "SimHei", sans-serif;
+            background-color: #f0f8ff;
+            color: #424242;
+            line-height: 1.6;
+        }
+
+        /* ===================== 汉堡菜单 + 侧边栏样式 ===================== */
+        .hamburger {
+            display: none;
+            font-size: 24px;
+            color: white;
+            cursor: pointer;
+            z-index: 1100;
+            animation: navColorChange 0.3s linear forwards;
+            animation-timeline: scroll(root block);
+            animation-range: 100vh 101vh;
+        }
+
+        .sidebar {
+            position: fixed;
+            top: 0;
+            right: 0;
+            width: 80%;
+            height: 100vh;
+            background-color: white;
+            z-index: 1200;
+            transform: translateX(100%);
+            transition: transform 0.3s ease;
+            box-shadow: -2px 0 10px rgba(0,0,0,0.1);
+            padding-top: 60px;
+        }
+
+        .sidebar-active {
+            transform: translateX(0);
+        }
+
+        .sidebar-close {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-size: 24px;
+            color: #1976d2;
+            cursor: pointer;
+        }
+
+        .sidebar-links {
+            display: flex;
+            flex-direction: column;
+            padding: 0 20px;
+        }
+
+        .sidebar-links a {
+            color: #1976d2;
+            text-decoration: none;
+            font-size: 18px;
+            padding: 15px 0;
+            border-bottom: 1px solid #dbeafe;
+            transition: color 0.3s;
+        }
+
+        .sidebar-links a:hover, .sidebar-links a.active {
+            color: #3399ff;
+        }
+
+        .sidebar-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+            z-index: 1150;
+            display: none;
+        }
+
+        .overlay-active {
+            display: block;
+        }
+
+        /* ===================== 导航栏样式 ===================== */
+        .navbar {
+            background-color: transparent;
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 15px 0;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            animation: navBgChange 0.3s linear forwards;
+            animation-timeline: scroll(root block);
+            animation-range: 100vh 101vh;
+            transition: background-color 0.3s, box-shadow 0.3s;
+        }
+
+        .navbar-container {
+            width: 100%;
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            padding-left: 30px;
+            padding-right: 20px;
+        }
+
+        .audio-control {
+            cursor: pointer;
+            font-size: 20px;
+        }
+
+        .audio-control i {
+            color: white;
+            animation: navColorChange 0.3s linear forwards;
+            animation-timeline: scroll(root block);
+            animation-range: 100vh 101vh;
+            transition: color 0.3s;
+        }
+
+        .audio-control i:hover {
+            color: #ffffff;
+        }
+
+        .audio-control i.fa-bell-slash {
+            animation: navColorChange 0.3s linear forwards;
+            animation-timeline: scroll(root block);
+            animation-range: 100vh 101vh;
+        }
+
+        .nav-main {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex: 1;
+        }
+
+        .logo img {
+            height: 40px;
+            vertical-align: middle;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 20px;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-size: 18px;
+            font-weight: 500;
+            transition: color 0.3s;
+            animation: navColorChange 0.3s linear forwards;
+            animation-timeline: scroll(root block);
+            animation-range: 100vh 101vh;
+        }
+
+        @keyframes navColorChange {
+            from { color: white; }
+            to { color: #1976d2; }
+        }
+
+        @keyframes navBgChange {
+            from {
+                background-color: transparent;
+                box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            }
+            to {
+                background-color: white;
+                box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+            }
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            color: #ffffff;
+        }
+
+        /* ===================== 无障碍样式 ===================== */
+        :focus-visible {
+            outline: 3px solid #1976d2;
+            outline-offset: 2px;
+            z-index: 9999;
+        }
+
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            border: 0;
+        }
+
+        .sr-only.focusable:focus {
+            position: static;
+            width: auto;
+            height: auto;
+            padding: 5px 10px;
+            margin: 0;
+            overflow: visible;
+            clip: auto;
+            background: #1976d2;
+            color: white;
+            text-decoration: none;
+            z-index: 99999;
+        }
+
+        /* ===================== 俄罗斯政策页面专属样式 ===================== */
+        /* 1. 俄罗斯政策标题区 */
+        .russia-hero {
+            position: relative;
+            height: 60vh;
+            background: linear-gradient(135deg, #0d47a1 0%, #1976d2 50%, #42a5f5 100%);
+            overflow: hidden;
+            margin-top: 70px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .russia-hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: 
+                radial-gradient(circle at 20% 30%, rgba(255, 255, 255, 0.1) 0%, transparent 20%),
+                radial-gradient(circle at 80% 70%, rgba(255, 255, 255, 0.1) 0%, transparent 20%),
+                linear-gradient(45deg, transparent 49%, rgba(255, 255, 255, 0.05) 50%, transparent 51%),
+                linear-gradient(-45deg, transparent 49%, rgba(255, 255, 255, 0.05) 50%, transparent 51%);
+            background-size: 300px 300px, 300px 300px, 100px 100px, 100px 100px;
+            animation: pulseBackground 20s infinite alternate;
+        }
+
+        @keyframes pulseBackground {
+            0% {
+                background-position: 0% 0%, 0% 0%, 0 0, 0 0;
+            }
+            100% {
+                background-position: 100px 50px, -100px -50px, 50px 50px, -50px -50px;
+            }
+        }
+
+        .russia-hero-overlay {
+            position: relative;
+            z-index: 2;
+            max-width: 1000px;
+            padding: 40px;
+            background-color: rgba(0, 0, 0, 0.2);
+            border-radius: 15px;
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .russia-title {
+            font-family: "Source Han Serif", "Microsoft YaHei", serif;
+            font-size: 48px;
+            color: white;
+            margin-bottom: 15px;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+            position: relative;
+            display: inline-block;
+        }
+
+        .russia-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(90deg, transparent, #bbdefb, transparent);
+            border-radius: 2px;
+        }
+
+        .russia-subtitle {
+            font-family: 'PT Sans', 'Roboto', sans-serif;
+            font-size: 24px;
+            color: #bbdefb;
+            margin-bottom: 25px;
+            font-weight: 300;
+            letter-spacing: 1px;
+        }
+
+        .russia-description {
+            font-size: 18px;
+            color: #e3f2fd;
+            max-width: 700px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+
+        /* 2. 通用部分样式 */
+        .section-title {
+            color: #1976d2;
+            font-size: 32px;
+            margin-bottom: 40px;
+            text-align: center;
+            position: relative;
+            padding-bottom: 15px;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(90deg, #1976d2, #42a5f5, #1976d2);
+            border-radius: 2px;
+        }
+
+        /* 3. 柱状图部分 - 修正方向 */
+        .chart-section {
+            width: 90%;
+            max-width: 1400px;
+            margin: 80px auto;
+            padding: 40px 30px;
+            background-color: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        .chart-container {
+            position: relative;
+            margin-top: 40px;
+        }
+
+        .chart-legend {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 30px;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            margin: 0 15px;
+        }
+
+        .legend-color {
+            width: 20px;
+            height: 20px;
+            border-radius: 3px;
+            margin-right: 10px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            background-color: #1976d2;
+        }
+
+        .legend-text {
+            font-size: 16px;
+            color: #424242;
+        }
+
+        /* 柱状图主体 - 修正方向 */
+        .bar-chart {
+            position: relative;
+            height: 500px;
+            display: flex;
+            flex-direction: column;
+            padding-left: 60px;
+            padding-right: 20px;
+        }
+
+        .chart-y-axis {
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 40px;
+            width: 60px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .y-label {
+            writing-mode: vertical-rl;
+            transform: rotate(180deg);
+            color: #757575;
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+
+        .y-grid {
+            flex: 1;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            border-right: 1px solid #e0e0e0;
+            padding-right: 10px;
+        }
+
+        .grid-line {
+            text-align: right;
+            color: #9e9e9e;
+            font-size: 12px;
+            padding-right: 5px;
+        }
+
+        /* 柱状图主体 - 正确的从底部向上增长 */
+        .chart-bars {
+            flex: 1;
+            display: flex;
+            justify-content: space-around;
+            align-items: flex-end; /* 从底部对齐 */
+            padding-bottom: 40px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .bar-container {
+            position: relative;
+            flex: 1;
+            max-width: 80px;
+            margin: 0 5px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            height: 100%;
+        }
+
+        /* 柱子样式 - 正确的从底部向上增长 */
+        .bar {
+            width: 40px;
+            background: linear-gradient(to top, #1976d2, #42a5f5);
+            border-radius: 5px 5px 0 0;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+            box-shadow: 0 3px 10px rgba(25, 118, 210, 0.3);
+        }
+
+        /* 根据俄罗斯政策数据设置柱子高度 */
+        /* 2016年: 0项 -> 0%高度 */
+        .bar[data-value="0"] {
+            height: 0%;
+        }
+        
+        /* 2017年: 0项 -> 0%高度 */
+        .bar[data-value="0"] {
+            height: 0%;
+        }
+        
+        /* 2018年: 0项 -> 0%高度 */
+        .bar[data-value="0"] {
+            height: 0%;
+        }
+        
+        /* 2019年: 1项 -> 约17%高度（基于最大6项） */
+        .bar[data-value="1"] {
+            height: 17%;
+        }
+        
+        /* 2020年: 1项 -> 约17%高度 */
+        .bar[data-value="1"] {
+            height: 17%;
+        }
+        
+        /* 2021年: 0项 -> 0%高度 */
+        .bar[data-value="0"] {
+            height: 0%;
+        }
+        
+        /* 2022年: 0项 -> 0%高度 */
+        .bar[data-value="0"] {
+            height: 0%;
+        }
+        
+        /* 2023年: 0项 -> 0%高度 */
+        .bar[data-value="0"] {
+            height: 0%;
+        }
+        
+        /* 2024年: 6项 -> 100%高度 */
+        .bar[data-value="6"] {
+            height: 100%;
+        }
+        
+        /* 2025年: 6项 -> 100%高度 */
+        .bar[data-value="6"] {
+            height: 100%;
+        }
+
+        .bar:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(25, 118, 210, 0.5);
+        }
+
+        .bar::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 100%;
+            background: linear-gradient(to bottom, rgba(255, 255, 255, 0.3) 0%, transparent 100%);
+            border-radius: 5px 5px 0 0;
+        }
+
+        .bar-label {
+            position: absolute;
+            bottom: -25px;
+            color: #424242;
+            font-weight: 500;
+            font-size: 14px;
+        }
+
+        .bar-tooltip {
+            position: absolute;
+            bottom: calc(100% + 15px);
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: rgba(25, 25, 35, 0.95);
+            color: white;
+            padding: 15px;
+            border-radius: 8px;
+            width: 250px;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s ease;
+            z-index: 100;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            pointer-events: none;
+        }
+
+        .bar-tooltip::after {
+            content: '';
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            border-width: 8px;
+            border-style: solid;
+            border-color: rgba(25, 25, 35, 0.95) transparent transparent transparent;
+        }
+
+        .bar-tooltip h4 {
+            margin: 0 0 10px 0;
+            color: #42a5f5;
+            font-size: 16px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            padding-bottom: 5px;
+        }
+
+        .bar-tooltip p {
+            margin: 5px 0;
+            font-size: 13px;
+            line-height: 1.4;
+        }
+
+        .chart-x-axis {
+            height: 40px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .x-label {
+            color: #757575;
+            font-size: 14px;
+        }
+
+        .chart-summary {
+            margin-top: 40px;
+            padding: 20px;
+            background-color: #f0f8ff;
+            border-radius: 10px;
+            border-left: 4px solid #1976d2;
+        }
+
+        .chart-summary p {
+            color: #424242;
+            font-size: 16px;
+            line-height: 1.6;
+            margin: 0;
+        }
+
+        /* 4. 政策筛选与详情部分 */
+        .policy-list-section {
+            width: 90%;
+            max-width: 1400px;
+            margin: 80px auto;
+            padding: 40px 30px;
+            background-color: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        /* 年份筛选器 */
+        .year-filter {
+            margin-bottom: 40px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .filter-title {
+            color: #1976d2;
+            margin-bottom: 15px;
+            font-size: 20px;
+        }
+
+        .filter-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .filter-btn {
+            padding: 8px 16px;
+            background-color: #f5f5f5;
+            border: 1px solid #e0e0e0;
+            border-radius: 20px;
+            color: #424242;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .filter-btn:hover {
+            background-color: #e3f2fd;
+            border-color: #bbdefb;
+            color: #1976d2;
+        }
+
+        .filter-btn.active {
+            background-color: #1976d2;
+            border-color: #1976d2;
+            color: white;
+            box-shadow: 0 3px 10px rgba(25, 118, 210, 0.3);
+        }
+
+        /* 政策项目 */
+        .policy-items-container {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+
+        .policy-item {
+            background-color: #f9f9f9;
+            border-radius: 10px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            border: 1px solid #e0e0e0;
+        }
+
+        .policy-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            border-color: #bbdefb;
+        }
+
+        .policy-item-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px;
+            background-color: #e3f2fd;
+            border-bottom: 1px solid #bbdefb;
+        }
+
+        .policy-name {
+            color: #0d47a1;
+            font-size: 20px;
+            margin: 0;
+            flex: 1;
+        }
+
+        .policy-year {
+            background-color: #1976d2;
+            color: white;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 500;
+            margin-left: 15px;
+            flex-shrink: 0;
+        }
+
+        .policy-item-content {
+            padding: 20px;
+        }
+
+        .policy-org, .policy-date, .policy-desc {
+            color: #424242;
+            margin-bottom: 10px;
+            font-size: 16px;
+            line-height: 1.6;
+        }
+
+        .policy-org strong, .policy-date strong, .policy-desc strong {
+            color: #1976d2;
+        }
+
+        .policy-link {
+            display: inline-flex;
+            align-items: center;
+            margin-top: 15px;
+            padding: 8px 16px;
+            background-color: #1976d2;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            font-size: 14px;
+            transition: all 0.3s ease;
+        }
+
+        .policy-link:hover {
+            background-color: #0d47a1;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(25, 118, 210, 0.4);
+        }
+
+        .policy-link i {
+            margin-right: 8px;
+            font-size: 12px;
+        }
+
+        /* 5. 时间线部分 */
+        .timeline-section {
+            width: 90%;
+            max-width: 1400px;
+            margin: 80px auto;
+            padding: 40px 30px;
+            background-color: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        .timeline-container {
+            position: relative;
+            margin-top: 40px;
+        }
+
+        .timeline {
+            position: relative;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 4px;
+            height: 100%;
+            background: linear-gradient(to bottom, #1976d2, #42a5f5, #1976d2);
+            border-radius: 2px;
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .timeline-dot {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 20px;
+            height: 20px;
+            background-color: #1976d2;
+            border-radius: 50%;
+            border: 4px solid white;
+            box-shadow: 0 0 0 3px #1976d2, 0 3px 10px rgba(0, 0, 0, 0.2);
+            z-index: 2;
+            transition: all 0.3s ease;
+        }
+
+        .timeline-item:hover .timeline-dot {
+            transform: translateX(-50%) scale(1.2);
+            box-shadow: 0 0 0 5px #1976d2, 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .timeline-content {
+            width: 45%;
+            padding: 25px;
+            background-color: #f0f8ff;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            border: 1px solid #dbeafe;
+            transition: all 0.3s ease;
+        }
+
+        .timeline-item:nth-child(odd) .timeline-content {
+            margin-right: 55%;
+        }
+
+        .timeline-item:nth-child(even) .timeline-content {
+            margin-left: 55%;
+        }
+
+        .timeline-item:hover .timeline-content {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            border-color: #bbdefb;
+        }
+
+        .timeline-year {
+            color: #1976d2;
+            font-size: 24px;
+            margin-bottom: 5px;
+            font-weight: 700;
+        }
+
+        .timeline-event {
+            color: #0d47a1;
+            font-size: 18px;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .timeline-desc {
+            color: #424242;
+            font-size: 15px;
+            line-height: 1.6;
+            margin: 0;
+        }
+
+        /* 6. 页脚调整 */
+        .footer-section {
+            background-color: #1976d2;
+            color: white;
+            padding: 20px 0;
+            margin-top: 80px;
+            box-shadow: 0 -2px 8px rgba(0,0,0,0.1);
+            font-size: 14px;
+        }
+
+        .footer-container {
+            width: 90%;
+            max-width: 1400px;
+            margin: 0 auto;
+            text-align: center;
+            font-size: 14px;
+        }
+
+        .footer-section .footer-nav {
+            margin-top: 15px;
+            font-size: 14px;
+        }
+
+        .footer-section .footer-nav a {
+            color: #bbdefb;
+            text-decoration: none;
+            margin: 0 5px;
+            transition: color 0.3s;
+        }
+
+        .footer-section .footer-nav a:hover {
+            color: white;
+            text-decoration: underline;
+        }
+
+        /* 7. 响应式设计 */
+        /* 平板设备 (768px - 1024px) */
+        @media (max-width: 1024px) {
+            .russia-hero {
+                height: 50vh;
+            }
+            
+            .russia-title {
+                font-size: 36px;
+            }
+            
+            .russia-subtitle {
+                font-size: 20px;
+            }
+            
+            .russia-description {
+                font-size: 16px;
+            }
+            
+            .section-title {
+                font-size: 28px;
+            }
+            
+            .bar-chart {
+                height: 400px;
+            }
+            
+            .policy-name {
+                font-size: 18px;
+            }
+            
+            .timeline-content {
+                width: 48%;
+            }
+            
+            .timeline-item:nth-child(odd) .timeline-content {
+                margin-right: 52%;
+            }
+            
+            .timeline-item:nth-child(even) .timeline-content {
+                margin-left: 52%;
+            }
+        }
+
+        /* 手机设备 (≤767px) */
+        @media (max-width: 767px) {
+            .hamburger {
+                display: block;
+            }
+            
+            .nav-main {
+                display: none;
+            }
+            
+            .russia-hero {
+                height: 40vh;
+                margin-top: 60px;
+            }
+            
+            .russia-hero-overlay {
+                padding: 20px;
+            }
+            
+            .russia-title {
+                font-size: 28px;
+            }
+            
+            .russia-subtitle {
+                font-size: 16px;
+            }
+            
+            .russia-description {
+                font-size: 14px;
+            }
+            
+            .chart-section, .policy-list-section, .timeline-section {
+                width: 95%;
+                padding: 25px 15px;
+                margin: 50px auto;
+            }
+            
+            .section-title {
+                font-size: 24px;
+                margin-bottom: 30px;
+            }
+            
+            /* 柱状图调整 */
+            .bar-chart {
+                height: 350px;
+                padding-left: 50px;
+            }
+            
+            .chart-y-axis {
+                width: 50px;
+            }
+            
+            .bar {
+                width: 30px;
+            }
+            
+            .bar-label {
+                font-size: 12px;
+            }
+            
+            .bar-tooltip {
+                width: 200px;
+                padding: 10px;
+            }
+            
+            .bar-tooltip h4 {
+                font-size: 14px;
+            }
+            
+            .bar-tooltip p {
+                font-size: 12px;
+            }
+            
+            /* 筛选器调整 */
+            .filter-buttons {
+                justify-content: center;
+            }
+            
+            .filter-btn {
+                padding: 6px 12px;
+                font-size: 13px;
+            }
+            
+            /* 政策项调整 */
+            .policy-item-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .policy-name {
+                font-size: 16px;
+                margin-bottom: 10px;
+            }
+            
+            .policy-year {
+                align-self: flex-end;
+                margin-left: 0;
+            }
+            
+            .policy-org, .policy-date, .policy-desc {
+                font-size: 14px;
+            }
+            
+            /* 时间线调整 */
+            .timeline::before {
+                left: 20px;
+            }
+            
+            .timeline-dot {
+                left: 20px;
+            }
+            
+            .timeline-content {
+                width: calc(100% - 50px);
+                margin-left: 50px !important;
+                margin-right: 0 !important;
+            }
+            
+            .timeline-year {
+                font-size: 20px;
+            }
+            
+            .timeline-event {
+                font-size: 16px;
+            }
+            
+            .timeline-desc {
+                font-size: 14px;
+            }
+            
+            /* 页脚调整 */
+            .footer-nav {
+                display: flex;
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            .footer-nav a {
+                display: block;
+            }
+        }
+
+        /* 小手机设备 (≤480px) */
+        @media (max-width: 480px) {
+            .russia-hero {
+                height: 35vh;
+            }
+            
+            .russia-title {
+                font-size: 24px;
+            }
+            
+            .russia-subtitle {
+                font-size: 14px;
+            }
+            
+            .bar-chart {
+                height: 300px;
+            }
+            
+            .bar {
+                width: 20px;
+            }
+            
+            .policy-name {
+                font-size: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 跳过导航 -->
+    <a href="#main-content" class="sr-only focusable">跳过导航，直接到主要内容</a>
+
+    <!-- 导航栏 -->
+    <header class="navbar">
+        <div class="navbar-container">
+            <!-- 音频控制 -->
+            <div class="audio-control" role="button" tabindex="0" aria-label="背景音频控制按钮" aria-describedby="audio-desc" aria-pressed="false">
+                <span id="audio-desc" class="sr-only">点击可开启或关闭页面背景音频，当前状态：未播放</span>
+                <i class="fa-regular fa-bell fa-beat" id="audioBtn" aria-hidden="true"></i>
+                <audio id="bgAudio" src="music/bg.mp3" loop preload="auto" aria-label="页面背景轻音乐">
+                    <p class="sr-only">您的浏览器不支持音频播放</p>
+                </audio>
+            </div>
+            
+            <!-- 汉堡菜单 -->
+            <button class="hamburger" id="hamburgerBtn" aria-label="打开移动端导航菜单" aria-expanded="false" aria-controls="sidebar">
+                <i class="fa-solid fa-bars" aria-hidden="true"></i>
+            </button>
+            
+            <!-- Logo + 桌面导航 -->
+            <div class="nav-main">
+                <div class="logo">
+                    <img src="image/homepage/logo.png" alt="中美俄AI法规观察 Logo" title="中美俄AI法规观察">
+                </div>
+                <nav class="nav-links" aria-label="主导航菜单">
+                    <a href="index.html">首页</a>
+                    <a href="china.html" target="_blank">中国概况</a>
+                    <a href="usa.html" target="_blank">美国概况</a>
+                    <a href="#chart-section" class="active" aria-current="page">政策趋势</a>
+                    <a href="#policy-list">政策详情</a>
+                    <a href="#timeline">发展脉络</a>
+                </nav>
+            </div>
+        </div>
+
+        <!-- 移动端侧边栏 -->
+        <aside class="sidebar" id="sidebar" aria-hidden="true" aria-labelledby="sidebar-title">
+            <h2 id="sidebar-title" class="sr-only">移动端导航菜单</h2>
+            <button class="sidebar-close" id="sidebarCloseBtn" aria-label="关闭移动端导航菜单">
+                <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+            </button>
+            <nav class="sidebar-links" aria-label="移动端导航菜单">
+                <a href="index.html">首页</a>
+                <a href="china.html" target="_blank">中国概况</a>
+                <a href="usa.html" target="_blank">美国概况</a>
+                <a href="#chart-section" class="active" aria-current="page">政策趋势</a>
+                <a href="#policy-list">政策详情</a>
+                <a href="#timeline">发展脉络</a>
+            </nav>
+        </aside>
+
+        <!-- 侧边栏遮罩 -->
+        <div class="sidebar-overlay" id="sidebarOverlay" aria-hidden="true" role="button" tabindex="0" aria-label="关闭移动端导航菜单"></div>
+    </header>
+
+    <!-- 俄罗斯政策标题区 -->
+    <section class="russia-hero" aria-labelledby="russia-hero-title">
+        <div class="russia-hero-overlay">
+            <h1 id="russia-hero-title" class="russia-title">俄罗斯人工智能政策观察</h1>
+            <h2 class="russia-subtitle">Artificial Intelligence Policy in Russia</h2>
+            <p class="russia-description">追踪俄罗斯AI政策发展脉络，把握监管趋势与产业导向</p>
+        </div>
+    </section>
+
+    <!-- 主要内容 -->
+    <main id="main-content">
+        <!-- 第一部分：政策趋势图 -->
+        <section id="chart-section" class="chart-section" aria-labelledby="chart-title">
+            <h2 id="chart-title" class="section-title">俄罗斯AI政策发布趋势 (2016-2025)</h2>
+            <div class="chart-container">
+                <div class="chart-legend" aria-label="图表图例">
+                    <div class="legend-item">
+                        <span class="legend-color"></span>
+                        <span class="legend-text">法规数量</span>
+                    </div>
+                </div>
+                
+                <!-- 柱状图容器 -->
+                <div class="bar-chart" id="barChart" role="img" aria-label="俄罗斯2016年至2025年AI政策发布数量柱状图">
+                    <div class="chart-y-axis">
+                        <div class="y-label">数量</div>
+                        <div class="y-grid">
+                            <div class="grid-line">0</div>
+                            <div class="grid-line">1</div>
+                            <div class="grid-line">2</div>
+                            <div class="grid-line">3</div>
+                            <div class="grid-line">4</div>
+                            <div class="grid-line">5</div>
+                            <div class="grid-line">6</div>
+                        </div>
+                    </div>
+                    
+                    <div class="chart-bars">
+                        <!-- 2016年 -->
+                        <div class="bar-container" data-year="2016">
+                            <div class="bar" data-value="0"></div>
+                            <div class="bar-label">2016</div>
+                            <div class="bar-tooltip">
+                                <h4>2016年</h4>
+                                <p>发布政策：0项</p>
+                                <p>本年度无新增政策</p>
+                            </div>
+                        </div>
+                        
+                        <!-- 2017年 -->
+                        <div class="bar-container" data-year="2017">
+                            <div class="bar" data-value="0"></div>
+                            <div class="bar-label">2017</div>
+                            <div class="bar-tooltip">
+                                <h4>2017年</h4>
+                                <p>发布政策：0项</p>
+                                <p>本年度无新增政策</p>
+                            </div>
+                        </div>
+                        
+                        <!-- 2018年 -->
+                        <div class="bar-container" data-year="2018">
+                            <div class="bar" data-value="0"></div>
+                            <div class="bar-label">2018</div>
+                            <div class="bar-tooltip">
+                                <h4>2018年</h4>
+                                <p>发布政策：0项</p>
+                                <p>本年度无新增政策</p>
+                            </div>
+                        </div>
+                        
+                        <!-- 2019年 -->
+                        <div class="bar-container" data-year="2019">
+                            <div class="bar" data-value="1"></div>
+                            <div class="bar-label">2019</div>
+                            <div class="bar-tooltip">
+                                <h4>2019年</h4>
+                                <p>发布政策：1项</p>
+                                <p>《俄罗斯联邦人工智能发展》（总统令第490号）</p>
+                            </div>
+                        </div>
+                        
+                        <!-- 2020年 -->
+                        <div class="bar-container" data-year="2020">
+                            <div class="bar" data-value="1"></div>
+                            <div class="bar-label">2020</div>
+                            <div class="bar-tooltip">
+                                <h4>2020年</h4>
+                                <p>发布政策：1项</p>
+                                <p>《关于在莫斯科市开展人工智能技术特殊监管制度实验的联邦法》</p>
+                            </div>
+                        </div>
+                        
+                        <!-- 2021年 -->
+                        <div class="bar-container" data-year="2021">
+                            <div class="bar" data-value="0"></div>
+                            <div class="bar-label">2021</div>
+                            <div class="bar-tooltip">
+                                <h4>2021年</h4>
+                                <p>发布政策：0项</p>
+                                <p>本年度无新增政策</p>
+                            </div>
+                        </div>
+                        
+                        <!-- 2022年 -->
+                        <div class="bar-container" data-year="2022">
+                            <div class="bar" data-value="0"></div>
+                            <div class="bar-label">2022</div>
+                            <div class="bar-tooltip">
+                                <h4>2022年</h4>
+                                <p>发布政策：0项</p>
+                                <p>本年度无新增政策</p>
+                            </div>
+                        </div>
+                        
+                        <!-- 2023年 -->
+                        <div class="bar-container" data-year="2023">
+                            <div class="bar" data-value="0"></div>
+                            <div class="bar-label">2023</div>
+                            <div class="bar-tooltip">
+                                <h4>2023年</h4>
+                                <p>发布政策：0项</p>
+                                <p>本年度无新增政策</p>
+                            </div>
+                        </div>
+                        
+                        <!-- 2024年 -->
+                        <div class="bar-container" data-year="2024">
+                            <div class="bar" data-value="6"></div>
+                            <div class="bar-label">2024</div>
+                            <div class="bar-tooltip">
+                                <h4>2024年</h4>
+                                <p>发布政策：6项</p>
+                                <p>• 第124号总统令修订《俄罗斯国家人工智能发展战略》</p>
+                                <p>• 联邦法律第233-ФЗ号</p>
+                                <p>• 总统令第124号</p>
+                                <p>• 联邦法律第169-ФЗ号</p>
+                                <p>• 总统令第1124号</p>
+                                <p>• 总统令第529号</p>
+                            </div>
+                        </div>
+                        
+                        <!-- 2025年 -->
+                        <div class="bar-container" data-year="2025">
+                            <div class="bar" data-value="6"></div>
+                            <div class="bar-label">2025</div>
+                            <div class="bar-tooltip">
+                                <h4>2025年</h4>
+                                <p>发布政策：6项</p>
+                                <p>• 联邦委员会成立AI监管框架工作组</p>
+                                <p>• 成立国家人工智能发展中心</p>
+                                <p>• AI在数字化转型中制度化</p>
+                                <p>• AI法律草案方向与刑事责任提案</p>
+                                <p>• 拟议AI犯罪责任相关法案</p>
+                                <p>• 构建独联体统一AI法倡议</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="chart-x-axis">
+                        <div class="x-label">年份</div>
+                    </div>
+                </div>
+                
+                <div class="chart-summary" aria-label="图表总结">
+                    <p>2016-2025年间，俄罗斯共发布AI相关政策14项，其中2024年和2025年发布数量最多（各6项），反映出AI监管体系的快速完善与制度化进程加速。</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 第二部分：政策筛选与详情 -->
+        <section id="policy-list" class="policy-list-section" aria-labelledby="policy-list-title">
+            <h2 id="policy-list-title" class="section-title">俄罗斯AI政策详情</h2>
+            
+            <!-- 年份筛选器 -->
+            <div class="year-filter" role="group" aria-labelledby="filter-label">
+                <h3 id="filter-label" class="filter-title">按年份筛选：</h3>
+                <div class="filter-buttons">
+                    <button class="filter-btn active" data-year="all">全部年份</button>
+                    <button class="filter-btn" data-year="2025">2025</button>
+                    <button class="filter-btn" data-year="2024">2024</button>
+                    <button class="filter-btn" data-year="2020">2020</button>
+                    <button class="filter-btn" data-year="2019">2019</button>
+                </div>
+            </div>
+            
+            <!-- 政策列表 -->
+            <div class="policy-items-container" id="policyItems">
+                <!-- 2025年政策 -->
+                <div class="policy-item" data-year="2025">
+                    <div class="policy-item-header">
+                        <h3 class="policy-name">联邦委员会宪法立法和建国委员会成立AI监管框架工作组</h3>
+                        <span class="policy-year">2025年</span>
+                    </div>
+                    <div class="policy-item-content">
+                        <p class="policy-org"><strong>发布单位：</strong>俄罗斯联邦委员会</p>
+                        <p class="policy-date"><strong>发布时间：</strong>2025年</p>
+                        <p class="policy-desc"><strong>核心内容：</strong>成立一个由议会和外部专家组成的工作组，目标是制定AI立法框架，覆盖公共行政和商业领域AI的安全使用，并听取数字经济委员会及信息政策委员会建议</p>
+                        <a href="https://digitalpolicyalert.org/event/26642-russian-council-announces-working-group-on-ai-legislative-framework" target="_blank" class="policy-link" aria-label="访问联邦委员会成立AI监管框架工作组官方原文（新窗口）">
+                            <i class="fas fa-external-link-alt" aria-hidden="true"></i> 查看官方原文
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="policy-item" data-year="2025">
+                    <div class="policy-item-header">
+                        <h3 class="policy-name">俄罗斯政府批准成立国家人工智能发展中心</h3>
+                        <span class="policy-year">2025年</span>
+                    </div>
+                    <div class="policy-item-content">
+                        <p class="policy-org"><strong>发布单位：</strong>俄罗斯政府</p>
+                        <p class="policy-date"><strong>发布时间：</strong>2025年</p>
+                        <p class="policy-desc"><strong>核心内容：</strong>政府通过决议批准在政府分析中心下设立AI发展中心，负责协调各政府部门AI战略整合、推广成熟AI解决方案、政府与企业合作、制定AI方法和安全标准，推动AI在经济和社会的使用</p>
+                        <a href="https://itrussia.media/en/article/russia-to-launch-national-ai-development-center" target="_blank" class="policy-link" aria-label="访问俄罗斯政府批准成立国家人工智能发展中心官方原文（新窗口）">
+                            <i class="fas fa-external-link-alt" aria-hidden="true"></i> 查看官方原文
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="policy-item" data-year="2025">
+                    <div class="policy-item-header">
+                        <h3 class="policy-name">俄罗斯推动AI在全国和地区数字化转型中制度化</h3>
+                        <span class="policy-year">2025年</span>
+                    </div>
+                    <div class="policy-item-content">
+                        <p class="policy-org"><strong>发布单位：</strong>俄罗斯政府（副总理办公室）</p>
+                        <p class="policy-date"><strong>发布时间：</strong>2025年</p>
+                        <p class="policy-desc"><strong>核心内容：</strong>政府将AI集成纳入国家和地区数字化转型方案要求，自2025年起，AI集成成为批准区域数字化计划及联邦资助的条件，仅认可通过安全/效率审核的AI解决方案，并作为数字化考核指标</p>
+                        <a href="https://english.realtribune.ru/russia-makes-ai-integration-mandatory-in-regional-digital-transformation-programs" target="_blank" class="policy-link" aria-label="访问俄罗斯推动AI在数字化转型中制度化官方原文（新窗口）">
+                            <i class="fas fa-external-link-alt" aria-hidden="true"></i> 查看官方原文
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="policy-item" data-year="2025">
+                    <div class="policy-item-header">
+                        <h3 class="policy-name">俄罗斯制定AI法律草案方向与刑事责任提案</h3>
+                        <span class="policy-year">2025年</span>
+                    </div>
+                    <div class="policy-item-content">
+                        <p class="policy-org"><strong>发布单位：</strong>俄罗斯数字发展部及相关议会成员（草案/报告）</p>
+                        <p class="policy-date"><strong>发布时间：</strong>2025年</p>
+                        <p class="policy-desc"><strong>核心内容：</strong>政府部门拟议一项法律草案，将"AI"作为独立法律类别，包含人机合作、算法透明性、个人数据保护等规则；另一提案拟将通过AI进行的犯罪行为纳入刑法，最高刑期可达15年或罚款</p>
+                        <a href="https://itrussia.media/en/article/ai-in-russia-to-become-more-predictable" target="_blank" class="policy-link" aria-label="访问俄罗斯制定AI法律草案方向与刑事责任提案官方原文（新窗口）">
+                            <i class="fas fa-external-link-alt" aria-hidden="true"></i> 查看官方原文
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- 2024年政策 -->
+                <div class="policy-item" data-year="2024">
+                    <div class="policy-item-header">
+                        <h3 class="policy-name">第124号总统令：修订《俄罗斯国家人工智能发展战略（至2030年）》</h3>
+                        <span class="policy-year">2024年</span>
+                    </div>
+                    <div class="policy-item-content">
+                        <p class="policy-org"><strong>发布单位：</strong>俄罗斯总统</p>
+                        <p class="policy-date"><strong>发布时间：</strong>2024年</p>
+                        <p class="policy-desc"><strong>核心内容：</strong>修订国家AI战略，明确推进AI在医疗、教育、工业和国防的应用目标，提高关键行业AI实施率目标，将AI纳入国家数据访问、计算资源、国际合作等体系，并提出原则性要求如保障安全、尊重个人自由、风险导向分析等</p>
+                        <a href="http://www.kremlin.ru/acts/bank/50967" target="_blank" class="policy-link" aria-label="访问第124号总统令官方原文（新窗口）">
+                            <i class="fas fa-external-link-alt" aria-hidden="true"></i> 查看官方原文
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="policy-item" data-year="2024">
+                    <div class="policy-item-header">
+                        <h3 class="policy-name">《关于修改〈联邦个人数据法〉及〈关于在莫斯科市开展人工智能技术特殊监管制度实验的联邦法〉的联邦法》</h3>
+                        <span class="policy-year">2024年</span>
+                    </div>
+                    <div class="policy-item-content">
+                        <p class="policy-org"><strong>发布主体：</strong>俄罗斯联邦议会</p>
+                        <p class="policy-date"><strong>发布时间：</strong>2024年</p>
+                        <p class="policy-desc"><strong>核心内容：</strong>该法律加强了在人工智能环境下处理个人数据的法律要求，明确规定在使用人工智能进行个人数据处理时应取得知情同意、提高算法决策透明度，并保障个人免受完全自动化决策的不利影响</p>
+                        <a href="http://www.kremlin.ru/acts/bank/50967" target="_blank" class="policy-link" aria-label="访问《关于修改〈联邦个人数据法〉联邦法》官方原文（新窗口）">
+                            <i class="fas fa-external-link-alt" aria-hidden="true"></i> 查看官方原文
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="policy-item" data-year="2024">
+                    <div class="policy-item-header">
+                        <h3 class="policy-name">《关于修改〈俄罗斯联邦人工智能发展〉总统令的决定》</h3>
+                        <span class="policy-year">2024年</span>
+                    </div>
+                    <div class="policy-item-content">
+                        <p class="policy-org"><strong>发布单位：</strong>俄罗斯联邦总统</p>
+                        <p class="policy-date"><strong>发布时间：</strong>2024年</p>
+                        <p class="policy-desc"><strong>核心内容：</strong>该总统令对2019年第490号总统令作出修订，更新了人工智能国家战略的目标、重点方向和实施任务，强化对人工智能在关键产业、公共治理和技术基础设施中的战略部署</p>
+                        <a href="http://www.kremlin.ru/acts/bank/50326" target="_blank" class="policy-link" aria-label="访问《关于修改〈俄罗斯联邦人工智能发展〉总统令的决定》官方原文（新窗口）">
+                            <i class="fas fa-external-link-alt" aria-hidden="true"></i> 查看官方原文
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- 2020年政策 -->
+                <div class="policy-item" data-year="2020">
+                    <div class="policy-item-header">
+                        <h3 class="policy-name">《关于在莫斯科市开展人工智能技术特殊监管制度实验的联邦法》</h3>
+                        <span class="policy-year">2020年</span>
+                    </div>
+                    <div class="policy-item-content">
+                        <p class="policy-org"><strong>发布单位：</strong>俄罗斯联邦议会</p>
+                        <p class="policy-date"><strong>发布时间：</strong>2020年</p>
+                        <p class="policy-desc"><strong>核心内容：</strong>该法律在莫斯科市范围内建立人工智能技术发展的实验性法律制度，允许在限定期限内对人工智能的开发、测试和应用实施不同于一般法律规则的特殊监管安排，探索人工智能技术在现实社会运行中的法律边界、监管工具和治理模式</p>
+                        <a href="http://www.kremlin.ru/acts/bank/45475" target="_blank" class="policy-link" aria-label="访问《关于在莫斯科市开展人工智能技术特殊监管制度实验的联邦法》官方原文（新窗口）">
+                            <i class="fas fa-external-link-alt" aria-hidden="true"></i> 查看官方原文
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- 2019年政策 -->
+                <div class="policy-item" data-year="2019">
+                    <div class="policy-item-header">
+                        <h3 class="policy-name">《俄罗斯联邦人工智能发展》（总统令第490号）</h3>
+                        <span class="policy-year">2019年</span>
+                    </div>
+                    <div class="policy-item-content">
+                        <p class="policy-org"><strong>发布单位：</strong>俄罗斯联邦总统</p>
+                        <p class="policy-date"><strong>发布时间：</strong>2019年</p>
+                        <p class="policy-desc"><strong>核心内容：</strong>该总统令正式确立了俄罗斯国家层面的人工智能发展政策框架，并批准了《国家人工智能发展战略（至2030年）》。文件将人工智能定位为国家科技竞争力和国家安全的重要组成部分，提出在算法、数据、计算基础设施和人才培养等方面实现自主可控的发展目标</p>
+                        <a href="http://www.kremlin.ru/acts/bank/44731" target="_blank" class="policy-link" aria-label="访问《俄罗斯联邦人工智能发展》总统令官方原文（新窗口）">
+                            <i class="fas fa-external-link-alt" aria-hidden="true"></i> 查看官方原文
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 第三部分：政策发展脉络 -->
+        <section id="timeline" class="timeline-section" aria-labelledby="timeline-title">
+            <h2 id="timeline-title" class="section-title">俄罗斯AI政策发展脉络</h2>
+            <div class="timeline-container">
+                <div class="timeline">
+                    <!-- 2019年 -->
+                    <div class="timeline-item" data-year="2019">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-content">
+                            <h3 class="timeline-year">2019</h3>
+                            <h4 class="timeline-event">国家战略初步形成</h4>
+                            <p class="timeline-desc">发布《俄罗斯联邦人工智能发展》总统令，确立国家AI发展战略框架，将AI定位为国家安全和科技竞争力的重要组成部分</p>
+                        </div>
+                    </div>
+                    
+                    <!-- 2020年 -->
+                    <div class="timeline-item" data-year="2020">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-content">
+                            <h3 class="timeline-year">2020</h3>
+                            <h4 class="timeline-event">实验性法律制度探索</h4>
+                            <p class="timeline-desc">在莫斯科市建立AI技术特殊监管制度实验，探索AI在现实社会运行中的法律边界和监管工具</p>
+                        </div>
+                    </div>
+                    
+                    <!-- 2024年 -->
+                    <div class="timeline-item" data-year="2024">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-content">
+                            <h3 class="timeline-year">2024</h3>
+                            <h4 class="timeline-event">战略修订与法律完善</h4>
+                            <p class="timeline-desc">修订国家AI发展战略，强化AI在关键产业部署；加强个人数据保护法律要求，提高算法决策透明度；完善数字创新实验性法律制度</p>
+                        </div>
+                    </div>
+                    
+                    <!-- 2025年 -->
+                    <div class="timeline-item" data-year="2025">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-content">
+                            <h3 class="timeline-year">2025</h3>
+                            <h4 class="timeline-event">全面制度化与立法推进</h4>
+                            <p class="timeline-desc">成立AI监管框架工作组和国家AI发展中心；推动AI在数字化转型中制度化；制定AI法律草案和刑事责任提案；提出构建独联体统一AI法倡议</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- 页脚 -->
+    <footer class="footer-section" aria-label="网站版权信息">
+        <div class="footer-container">
+            <p>Copyright©2026 中美俄AI法规观察 版权所有</p>
+            <p class="footer-nav">
+                <a href="index.html">返回首页</a> | 
+                <a href="china.html" target="_blank">中国概况</a> | 
+                <a href="usa.html" target="_blank">美国概况</a>
+            </p>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // 柱状图悬停效果
+            const bars = document.querySelectorAll('.bar-container');
+            bars.forEach(bar => {
+                const tooltip = bar.querySelector('.bar-tooltip');
+                
+                bar.addEventListener('mouseenter', function() {
+                    tooltip.style.opacity = '1';
+                    tooltip.style.visibility = 'visible';
+                });
+                
+                bar.addEventListener('mouseleave', function() {
+                    tooltip.style.opacity = '0';
+                    tooltip.style.visibility = 'hidden';
+                });
+                
+                // 键盘导航支持
+                bar.addEventListener('focus', function() {
+                    tooltip.style.opacity = '1';
+                    tooltip.style.visibility = 'visible';
+                });
+                
+                bar.addEventListener('blur', function() {
+                    tooltip.style.opacity = '0';
+                    tooltip.style.visibility = 'hidden';
+                });
+            });
+            
+            // 年份筛选功能
+            const filterButtons = document.querySelectorAll('.filter-btn');
+            const policyItems = document.querySelectorAll('.policy-item');
+            
+            filterButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    // 更新按钮状态
+                    filterButtons.forEach(btn => btn.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    const selectedYear = this.getAttribute('data-year');
+                    
+                    // 筛选政策项目
+                    policyItems.forEach(item => {
+                        if (selectedYear === 'all' || item.getAttribute('data-year') === selectedYear) {
+                            item.style.display = 'block';
+                        } else {
+                            item.style.display = 'none';
+                        }
+                    });
+                });
+                
+                // 键盘支持
+                button.addEventListener('keydown', function(e) {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        this.click();
+                    }
+                });
+            });
+            
+            // 音频控制
+            const audioBtn = document.getElementById('audioBtn');
+            const bgAudio = document.getElementById('bgAudio');
+            
+            if (audioBtn && bgAudio) {
+                audioBtn.parentElement.addEventListener('click', function() {
+                    if (bgAudio.paused) {
+                        bgAudio.play();
+                        audioBtn.className = 'fa-regular fa-bell fa-beat';
+                        this.setAttribute('aria-pressed', 'true');
+                    } else {
+                        bgAudio.pause();
+                        audioBtn.className = 'fa-regular fa-bell-slash';
+                        this.setAttribute('aria-pressed', 'false');
+                    }
+                });
+                
+                // 键盘支持
+                audioBtn.parentElement.addEventListener('keydown', function(e) {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        this.click();
+                    }
+                });
+            }
+            
+            // 汉堡菜单
+            const hamburgerBtn = document.getElementById('hamburgerBtn');
+            const sidebar = document.getElementById('sidebar');
+            const sidebarCloseBtn = document.getElementById('sidebarCloseBtn');
+            const sidebarOverlay = document.getElementById('sidebarOverlay');
+            
+            if (hamburgerBtn && sidebar) {
+                const toggleSidebar = () => {
+                    const isOpen = sidebar.classList.contains('sidebar-active');
+                    if (!isOpen) {
+                        sidebar.classList.add('sidebar-active');
+                        sidebarOverlay.classList.add('overlay-active');
+                        hamburgerBtn.setAttribute('aria-expanded', 'true');
+                        sidebar.setAttribute('aria-hidden', 'false');
+                    } else {
+                        sidebar.classList.remove('sidebar-active');
+                        sidebarOverlay.classList.remove('overlay-active');
+                        hamburgerBtn.setAttribute('aria-expanded', 'false');
+                        sidebar.setAttribute('aria-hidden', 'true');
+                    }
+                };
+                
+                const closeSidebar = () => {
+                    sidebar.classList.remove('sidebar-active');
+                    sidebarOverlay.classList.remove('overlay-active');
+                    hamburgerBtn.setAttribute('aria-expanded', 'false');
+                    sidebar.setAttribute('aria-hidden', 'true');
+                };
+                
+                hamburgerBtn.addEventListener('click', toggleSidebar);
+                sidebarCloseBtn.addEventListener('click', closeSidebar);
+                sidebarOverlay.addEventListener('click', closeSidebar);
+                
+                // 键盘支持
+                hamburgerBtn.addEventListener('keydown', function(e) {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        toggleSidebar();
+                    }
+                });
+                
+                sidebarCloseBtn.addEventListener('keydown', function(e) {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        closeSidebar();
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+</html>
